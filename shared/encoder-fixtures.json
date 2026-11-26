@@ -1,0 +1,12 @@
+{
+  "encoderVersion": 1,
+  "featureNames": ["spelling", "length", "kind", "case"],
+  "featureSizes": [1025, 33, 5, 6],
+  "cases": [
+    {"text": "a A", "tokens": ["a", "A"], "feature_ids": [[301, 1, 1, 1], [301, 1, 1, 2]]},
+    {"text": "0", "tokens": ["0"], "feature_ids": [[176, 1, 2, 5]]},
+    {"text": "", "tokens": [], "feature_ids": []}
+  ],
+  "additionalTexts": ["March 15th at 09:30am", "the day after tomorrow at midnight", "in thirty minutes", "on Dec 5, 2027 at noon", "a A March MARCH mArCh", "1st 2nd 3rd 4th", "tomorrow\tat\n3pm", "abcdefghijklmnopqrstuvwxyzabcdefghijk"],
+  "rejectedTexts": ["demain à midi", "next_day"]
+}

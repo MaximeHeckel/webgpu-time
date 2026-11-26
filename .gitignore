@@ -1,0 +1,7 @@
+# Local Python environments and bytecode
+.venv/
+__pycache__/
+*.py[cod]
+
+# Generated model checkpoints and metrics
+/training/runs/

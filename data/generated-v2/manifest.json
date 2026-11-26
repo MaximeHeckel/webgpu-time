@@ -1,0 +1,72 @@
+{
+  "generatorVersion": 2,
+  "seed": 42,
+  "counts": {
+    "train": 1500,
+    "validation": 150
+  },
+  "timeZone": "UTC",
+  "labelVocabulary": {
+    "schemaVersion": 1,
+    "labels": [
+      {
+        "id": 0,
+        "name": "OTHER"
+      },
+      {
+        "id": 1,
+        "name": "RELATIVE_DAY"
+      },
+      {
+        "id": 2,
+        "name": "OFFSET_DIRECTION"
+      },
+      {
+        "id": 3,
+        "name": "QUANTITY"
+      },
+      {
+        "id": 4,
+        "name": "UNIT"
+      },
+      {
+        "id": 5,
+        "name": "MONTH"
+      },
+      {
+        "id": 6,
+        "name": "DAY_OF_MONTH"
+      },
+      {
+        "id": 7,
+        "name": "YEAR"
+      },
+      {
+        "id": 8,
+        "name": "HOUR"
+      },
+      {
+        "id": 9,
+        "name": "MINUTE"
+      },
+      {
+        "id": 10,
+        "name": "MERIDIEM"
+      },
+      {
+        "id": 11,
+        "name": "TIME_ALIAS"
+      },
+      {
+        "id": 12,
+        "name": "CONNECTOR"
+      }
+    ]
+  },
+  "splitPolicy": "Shared phrasing families; no repeated text within or across splits; specification sentences excluded.",
+  "limitations": [
+    "Positive examples only",
+    "UTC only",
+    "Synthetic validation is not real-user accuracy"
+  ]
+}
