@@ -122,7 +122,7 @@ export function TokenInput({ value, predictions, onChange }: {
           ref={input}
           className={styles.input}
           aria-label="Date or time expression"
-          placeholder="Tomorrow at 3pm"
+          placeholder="e.g. Tomorrow at 3pm"
           value={value}
           onChange={event => onChange(event.target.value)}
           onScroll={syncScroll}
