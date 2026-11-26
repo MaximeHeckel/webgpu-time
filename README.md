@@ -32,14 +32,14 @@ uv run --locked python predict.py "Tomorrow at 3pm" --checkpoint runs/coverage-v
 ### Export weights to the browser app
 
 ```sh
-uv run --locked python export_weights.py --checkpoint runs/coverage-v6/best.pt --out ../browser/src/model/weights.json
+uv run --locked python export_weights.py --checkpoint runs/coverage-v6/best.pt --out ../web/src/model/weights.json
 
 ```
 
 ### Start the web app
 
 ```sh
-cd ../browser
+cd ../web
 pnpm install
 pnpm dev
 ```

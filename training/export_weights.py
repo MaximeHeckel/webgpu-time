@@ -13,7 +13,7 @@ from predict import load_model
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CHECKPOINT = ROOT / 'training/runs/coverage-v4/best.pt'
-DEFAULT_OUTPUT = ROOT / 'browser/src/model/weights.json'
+DEFAULT_OUTPUT = ROOT / 'web/src/model/weights.json'
 
 
 def export_weights(checkpoint_path: Path, output_path: Path) -> dict:

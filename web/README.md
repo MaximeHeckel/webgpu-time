@@ -1,4 +1,4 @@
-# GPU Time Repro browser
+# GPU Time Repro web
 
 ```sh
 pnpm install --frozen-lockfile

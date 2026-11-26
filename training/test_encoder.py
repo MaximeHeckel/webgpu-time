@@ -109,7 +109,7 @@ class EncoderTests(unittest.TestCase):
             }));
         '''
         result = subprocess.run(
-            ['node', '--input-type=module', '-e', script, str(ROOT / 'browser/src/utils/encoder.ts')],
+            ['node', '--input-type=module', '-e', script, str(ROOT / 'web/src/utils/encoder.ts')],
             input=json.dumps({'texts': texts, 'rejected': FIXTURES['rejectedTexts']}),
             text=True, capture_output=True, check=True,
         )

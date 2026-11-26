@@ -145,7 +145,7 @@ node generator/generate.ts --count 3000 --seed 42 --out data/generated-v6
 cd training
 uv run --locked python train.py --train ../data/generated-v6/train.jsonl --validation ../data/generated-v6/validation.jsonl --output runs/coverage-v6
 uv run --locked python check_predictions.py --checkpoint runs/coverage-v6/best.pt
-uv run --locked python export_weights.py --checkpoint runs/coverage-v6/best.pt --out ../browser/src/model/weights.json
+uv run --locked python export_weights.py --checkpoint runs/coverage-v6/best.pt --out ../web/src/model/weights.json
 ```
 
 No dataset generation or training was run for this update. Regression checks

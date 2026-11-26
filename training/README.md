@@ -264,10 +264,10 @@ From `training/`:
 uv run --locked python export_weights.py
 ```
 
-Defaults read `runs/coverage-v4/best.pt` and write `browser/src/model/weights.json`, both resolved relative to the repository. Running again replaces that generated JSON file. Override either path when needed:
+Defaults read `runs/coverage-v4/best.pt` and write `web/src/model/weights.json`, both resolved relative to the repository. Running again replaces that generated JSON file. Override either path when needed:
 
 ```sh
-uv run --locked python export_weights.py --checkpoint runs/coverage-v4/best.pt --out ../browser/src/model/weights.json
+uv run --locked python export_weights.py --checkpoint runs/coverage-v4/best.pt --out ../web/src/model/weights.json
 ```
 
 The exporter checks checkpoint compatibility and finite float32 values. It saves model dimensions, encoder version/features, label names in output-column order, source checkpoint hash/epoch, and named tensors. Each tensor has a `shape` and flat `values` in contiguous PyTorch order. No quantization or retraining occurs. JSON text is larger than the roughly 113 KiB of raw float32 values; the browser will convert arrays to `Float32Array`.

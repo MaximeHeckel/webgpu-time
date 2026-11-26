@@ -1,5 +1,5 @@
 {
-  "name": "gpu-time-repro-browser",
+  "name": "gpu-time-repro-web",
   "private": true,
   "version": "0.0.0",
   "type": "module",
