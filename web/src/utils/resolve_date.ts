@@ -47,9 +47,9 @@ export function resolveDate(predictions: TokenPrediction[], reference = new Date
   if (hasOffset) {
     // Offsets measure elapsed time from now, preserving the reference clock.
     const milliseconds: Record<string, number> = {
-      minute: 60000, hour: 3600000, day: 86400000, week: 604800000,
+      second: 1000, sec: 1000, minute: 60000, hour: 3600000, day: 86400000, week: 604800000,
     };
-    const multiplier = unit ? milliseconds[unit.replace(/s$/, '')] : undefined;
+    const multiplier = unit ? milliseconds[unit === 's' ? 'second' : unit.replace(/s$/, '')] : undefined;
 
     const calendarUnit = unit === 'year' || unit === 'years' || unit === 'decade' || unit === 'decades';
 

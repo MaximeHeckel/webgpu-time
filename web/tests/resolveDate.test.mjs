@@ -84,3 +84,19 @@ test('years and decades use calendar arithmetic; year references mean January 1'
     new Date(2029, 1, 28, 15, 30), new Date(2028, 1, 29, 15, 30));
   assert.throws(() => resolveDate(predictions([['in', 'OFFSET_DIRECTION'], ['half a', 'QUANTITY'], ['year', 'UNIT']]), reference));
 });
+
+
+test('second offsets support past, future, abbreviations and minute/day rollover', () => {
+  check([['20', 'QUANTITY'], ['seconds', 'UNIT'], ['ago', 'OFFSET_DIRECTION']],
+    new Date(2026, 10, 26, 16, 29, 40));
+  check([['in', 'OFFSET_DIRECTION'], ['20', 'QUANTITY'], ['seconds', 'UNIT']],
+    new Date(2026, 10, 26, 16, 30, 20));
+
+  for (const unit of ['s', 'sec', 'secs', 'SECOND', 'seconds']) {
+    check([['67', 'QUANTITY'], [unit, 'UNIT'], ['ago', 'OFFSET_DIRECTION']],
+      new Date(2026, 10, 26, 16, 28, 53));
+  }
+
+  check([['one', 'QUANTITY'], ['second', 'UNIT'], ['from now', 'OFFSET_DIRECTION']],
+    new Date(2026, 10, 27), new Date(2026, 10, 26, 23, 59, 59));
+});
