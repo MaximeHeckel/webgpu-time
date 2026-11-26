@@ -46,3 +46,26 @@ The training script defaults to the original dataset, so supply both new paths e
 Numbers and lowercase ordinal suffixes (`15th`) stay unchanged to preserve encoder v1 tokenization. This does not add uppercase ordinal support or arbitrary alternating letters within words. Case variation is sampled, so a finite dataset need not contain every spelling of every word.
 
 Case-insensitive deduplication remains enabled: casing alone cannot make the same sentence appear in both splits. Existing specification examples, generated data, and checkpoints are unchanged. Regenerate and train a fresh model to learn these variations; the current checkpoint does not change automatically.
+
+## Coverage experiment (v4)
+
+V4 samples noon/midnight explicitly (20% of clock choices), samples number-word quantities separately from numeric quantities, adds optional commas between relative dates and times, and varies prefix/suffix filler (`please`, `hey`, `okay`, `thanks`, `thank you`). Capitalization still varies independently of labels. Dotted AM/PM notation remains outside scope.
+
+`data/regression-cases.json` records the development examples and expected token labels. Its exact sentences are excluded case-insensitively from both generated splits. These cases guided development, so passing them is a regression check, not an independent accuracy estimate.
+
+The completed experiment used 1,500 training / 150 validation sentences, seed 42, and unchanged model/training settings (30 CPU epochs). Outputs are `data/generated-v4/` and `training/runs/coverage-v4/`. Best validation loss was 0.0028 at epoch 30; all 150 validation sentences and all 17 regression cases were labeled correctly. V3 had only 3 TIME_ALIAS tokens and 24 number-word quantity tokens in training; v4 has 153 and 217, respectively. Earlier datasets and checkpoints are preserved.
+
+To repeat generation, choose a fresh output directory:
+
+```sh
+node generator/generate.ts --count 1500 --seed 42 --out data/generated-v4-repeat
+```
+
+To check the saved v4 model, from `training/`:
+
+```sh
+uv run --locked python check_predictions.py --checkpoint runs/coverage-v4/best.pt
+uv run --locked python predict.py "At midnight tomorrow" --checkpoint runs/coverage-v4/best.pt
+```
+
+The prediction script's default still points to v2; always select this checkpoint explicitly. `check_predictions.py` exits with a nonzero status if any expected label differs. It does not train or modify weights.

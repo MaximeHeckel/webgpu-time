@@ -1,0 +1,164 @@
+[
+  {
+    "text": "TODAY",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "At midnight tomorrow",
+    "labels": [
+      "CONNECTOR",
+      "TIME_ALIAS",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "the day after tomorrow",
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY",
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "Remind me in ONE hour",
+    "labels": [
+      "OTHER",
+      "OTHER",
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "UNIT"
+    ]
+  },
+  {
+    "text": "Twelve minutes FROM NOW",
+    "labels": [
+      "QUANTITY",
+      "UNIT",
+      "OFFSET_DIRECTION",
+      "OFFSET_DIRECTION"
+    ]
+  },
+  {
+    "text": "5th march 2027 at 12AM",
+    "labels": [
+      "DAY_OF_MONTH",
+      "MONTH",
+      "YEAR",
+      "CONNECTOR",
+      "HOUR",
+      "MERIDIEM"
+    ]
+  },
+  {
+    "text": "DECEMBER 31 2027 at 23:59",
+    "labels": [
+      "MONTH",
+      "DAY_OF_MONTH",
+      "YEAR",
+      "CONNECTOR",
+      "HOUR",
+      "OTHER",
+      "MINUTE"
+    ]
+  },
+  {
+    "text": "Scheduled for Tomorrow at Noon",
+    "labels": [
+      "OTHER",
+      "OTHER",
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "TIME_ALIAS"
+    ]
+  },
+  {
+    "text": "Please remind me tomorrow at noon",
+    "labels": [
+      "OTHER",
+      "OTHER",
+      "OTHER",
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "TIME_ALIAS"
+    ]
+  },
+  {
+    "text": "Tomorrow, at 3pm",
+    "labels": [
+      "RELATIVE_DAY",
+      "OTHER",
+      "CONNECTOR",
+      "HOUR",
+      "MERIDIEM"
+    ]
+  },
+  {
+    "text": "In 30 minutes please",
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "UNIT",
+      "OTHER"
+    ]
+  },
+  {
+    "text": "Yesterday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "Tomorrow at 15:45",
+    "labels": [
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "HOUR",
+      "OTHER",
+      "MINUTE"
+    ]
+  },
+  {
+    "text": "MARCH 5 at 3PM",
+    "labels": [
+      "MONTH",
+      "DAY_OF_MONTH",
+      "CONNECTOR",
+      "HOUR",
+      "MERIDIEM"
+    ]
+  },
+  {
+    "text": "Hey tomorrow at noon thanks",
+    "labels": [
+      "OTHER",
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "TIME_ALIAS",
+      "OTHER"
+    ]
+  },
+  {
+    "text": "In TWO hours thank you",
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "UNIT",
+      "OTHER",
+      "OTHER"
+    ]
+  },
+  {
+    "text": "Kindly remind me tomorrow at noon",
+    "labels": [
+      "OTHER",
+      "OTHER",
+      "OTHER",
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "TIME_ALIAS"
+    ]
+  }
+]

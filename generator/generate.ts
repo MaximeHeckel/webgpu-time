@@ -66,6 +66,13 @@ function referenceDate(): Date {
 }
 
 function clock() {
+  // Sample aliases directly instead of waiting for a rare random 00:00/12:00.
+  if (random() < 0.2) {
+    const hour = pick([0, 12]);
+
+    return { hour, minute: 0, parts: [part(hour === 0 ? 'midnight' : 'noon', 'TIME_ALIAS')] };
+  }
+
   const hour = integer(24);
   const minute = random() < 0.5 ? pick([0, 15, 30, 45]) : integer(60);
   let parts: Part[];
@@ -112,14 +119,15 @@ function example(category: number) {
 
     const dateParts = [part(day.text, 'RELATIVE_DAY')];
     const timeParts = [part('at', 'CONNECTOR'), ...time.parts];
+    const separator = timed && random() < 0.3 ? [part(',', 'OTHER')] : [];
 
     // Both splits sample both word orders; only exact sentences are held out.
     if (random() < 0.5) {
-      parts = timed ? [...timeParts, ...dateParts]
+      parts = timed ? [...timeParts, ...separator, ...dateParts]
         : [part('scheduled for', 'OTHER'), ...dateParts];
       family = timed ? 'relative-time-first' : 'relative-scheduled-for';
     } else {
-      parts = [...dateParts, ...(timed ? timeParts : [])];
+      parts = [...dateParts, ...separator, ...(timed ? timeParts : [])];
 
       family = 'relative-date-first';
     }
@@ -133,9 +141,11 @@ function example(category: number) {
     expected = { kind: timed ? 'datetime' : 'date',
       value: timed ? iso(target) : iso(target).slice(0, 10) };
   } else if (category === 1) {
-    const amount = 1 + integer(120);
+    // Give number words comparable coverage to digits, including singular units.
+    const useWords = random() < 0.5;
+    const amount = 1 + integer(useWords ? 12 : 120);
     const unit = pick(['minute', 'hour', 'day', 'week'] as const);
-    const quantity = amount <= 12 && random() < 0.5
+    const quantity = useWords
       ? numberWords[amount - 1]! : String(amount);
     const body = [part(quantity, 'QUANTITY'), part(unit + (amount === 1 ? '' : 's'), 'UNIT')];
 
@@ -186,6 +196,10 @@ function example(category: number) {
       value: timed ? iso(target) : iso(target).slice(0, 10) };
   }
 
+  // Filler is deliberately independent of the date meaning and target labels.
+  if (random() < 0.35) parts.unshift(part(pick(['please', 'hey', 'okay']), 'OTHER'));
+  if (random() < 0.3) parts.push(part(pick(['please', 'thanks', 'thank you']), 'OTHER'));
+
   // Apply case variation to every word after choosing meaning and labels.
   const casedTexts = varyCapitalization(parts.map(p => p.text), random);
   parts = parts.map((p, index) => ({ ...p, text: casedTexts[index]! }));
@@ -211,7 +225,9 @@ const knownLabels = new Set<string>(vocabulary.labels.map((l: { name: string }) 
 // Exclude the handwritten specification sentences from both generated sets.
 const specification = (await readFile(resolve(root, 'data/examples.jsonl'), 'utf8'))
   .trim().split('\n').map(line => JSON.parse(line));
-const seen = new Set<string>(specification.map(row => row.text.toLowerCase()));
+// Keep the examples used to diagnose failures out of both generated splits.
+const regression = JSON.parse(await readFile(resolve(root, 'data/regression-cases.json'), 'utf8'));
+const seen = new Set<string>([...specification, ...regression].map(row => row.text.toLowerCase()));
 
 function generate(split: Split, size: number) {
   const records = [];
@@ -246,10 +262,10 @@ for (const [name, rows] of [['train', train], ['validation', validation]] as con
 }
 
 await writeFile(resolve(out, 'manifest.json'), JSON.stringify({
-  generatorVersion: 3, seed, counts: { train: train.length, validation: validation.length },
+  generatorVersion: 4, seed, counts: { train: train.length, validation: validation.length },
   timeZone: 'UTC', labelVocabulary: vocabulary,
   capitalization: 'Original, lower, upper, title, sentence, or independently cased words; lowercase ordinal suffixes preserved.',
-  splitPolicy: 'Shared phrasing families; no repeated text within or across splits; specification sentences excluded.',
+  splitPolicy: 'Shared phrasing families; no repeated text within or across splits; specification and regression sentences excluded.',
   limitations: ['Positive examples only', 'UTC only', 'Synthetic validation is not real-user accuracy'],
 }, null, 2) + '\n', { flag: 'wx' });
 
