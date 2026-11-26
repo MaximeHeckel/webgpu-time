@@ -1,3 +1,5 @@
+import { TokenInput } from './components/token_input/TokenInput';
+import type { TokenLabel } from './utils/tokenHighlights';
 import { ScrambledText } from './components/scramble_text/ScrambledText';
 import { resolveDate } from './utils/resolve_date';
 import { createClassifierOutput } from './gpu/createClassifierOutput';
@@ -70,6 +72,7 @@ async function readTokenLabels(
 export default function App() {
   const [input, setInput] = useState('');
   const [result, setResult] = useState({ text: '', value: '', isError: false });
+  const [recognized, setRecognized] = useState<{ text: string; tokens: TokenLabel[] }>({ text: '', tokens: [] });
   const { model, status, error } = useGpuModel();
   const inputBuffer = useRef<GPUBuffer | null>(null);
   const embeddingOutput = useRef<GPUBuffer | null>(null);
@@ -143,11 +146,14 @@ export default function App() {
 
             const value = resolveDate(predictions, reference);
 
+            setRecognized({ text, tokens: predictions });
+
             setResult({ text, value, isError: false });
             console.log('Resolved date:', value);
           })
           .catch(cause => {
             if (!cancelled) {
+              setRecognized({ text: '', tokens: [] });
               setResult({ text, value: cause instanceof Error ? cause.message : 'Could not resolve this date.', isError: true });
             }
           });
@@ -185,17 +191,14 @@ export default function App() {
   return (
     <main className={styles.page} data-gpu-status={status}>
       <div className={styles.content}>
-        <div className={styles.field}>
-          <input
-            className={styles.input}
-            aria-label="Date or time expression"
-            placeholder="Tomorrow at 3pm"
-            value={input}
-            onChange={(event) => setInput(event.target.value)}
-            autoComplete="off"
-            spellCheck={false}
-          />
-        </div>
+        <TokenInput
+          value={input}
+          predictions={!error && !result.isError && result.text === input && recognized.text === input ? recognized.tokens : []}
+          onChange={value => {
+            setInput(value);
+            setRecognized({ text: '', tokens: [] });
+          }}
+        />
         <output className={styles.result} aria-live="polite">
           {error || (result.text === input && result.value
             ? result.isError ? result.value : <ScrambledText key={result.text} speed={1.5}>{result.value}</ScrambledText>

@@ -1,0 +1,206 @@
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+  padding: 0 21px;
+  list-style: none;
+  -webkit-user-select: none;
+  user-select: none;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.01875em;
+  text-transform: capitalize;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.swatch {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--token-border);
+}
+
+.field {
+  --focus-gap: 4px;
+  --focus-width: 2px;
+  position: relative;
+  border-radius: var(--border-radius-3);
+  background: var(--input-background);
+}
+
+.field::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * (var(--focus-gap) + var(--focus-width)));
+  border: var(--focus-width) solid var(--input-focus);
+  border-radius: calc(var(--border-radius-3) + var(--focus-gap) + var(--focus-width));
+  pointer-events: none;
+  opacity: 0;
+}
+
+.field:not([data-pointer-focus]):has(.input:focus-visible)::after {
+  opacity: 1;
+}
+
+.input,
+.overlay {
+  padding: 16px 20px;
+  font: inherit;
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.01875em;
+  word-spacing: 5px;
+  /* Keep glyph positions identical across the overlay's token boundaries. */
+  font-kerning: none;
+  font-variant-ligatures: none;
+}
+
+.input {
+  position: relative;
+  display: block;
+  width: 100%;
+  border: 1px solid var(--input-border);
+  border-radius: var(--border-radius-3);
+  background: transparent;
+  color: var(--text-primary);
+  caret-color: transparent;
+}
+
+.input::placeholder {
+  color: var(--text-tertiary);
+  opacity: 0.55;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+  color: transparent;
+}
+
+.clip {
+  overflow: hidden;
+  padding-inline: 3px;
+  margin-inline: -3px;
+}
+
+.highlights {
+  white-space: pre;
+}
+
+.highlights mark {
+  color: transparent;
+  border-radius: 4px;
+  padding: 0 3px;
+  margin-inline: -3px;
+  box-shadow: inset 0 0 0 1px var(--token-border);
+}
+
+/* Padding can extend into whitespace, but never into neighboring glyphs. */
+.highlights mark[data-tight-left] {
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.highlights mark[data-tight-right] {
+  padding-right: 0;
+  margin-right: 0;
+}
+
+/* Pale fills and stronger borders copied from the blog's light-theme palette. */
+.date {
+  background: oklch(91.7% 0.052 352);
+  --token-border: oklch(82.97% 0.114 352);
+}
+
+.time {
+  background: oklch(93.66% 0.027 266);
+  --token-border: oklch(82% 0.082 266);
+}
+
+/* The code theme mixes blue and pink for its type color. */
+.meridiem {
+  background: color-mix(in srgb, oklch(93.66% 0.027 266) 60%, oklch(91.7% 0.052 352));
+  --token-border: color-mix(in srgb, oklch(82% 0.082 266) 60%, oklch(82.97% 0.114 352));
+}
+
+.direction {
+  background: oklch(92.67% 0.033 22);
+  --token-border: oklch(81.57% 0.092 22);
+}
+
+.quantity {
+  background: oklch(94.22% 0.039 60);
+  --token-border: oklch(87.51% 0.088 60);
+}
+
+.unit {
+  background: oklch(88.34% 0.052 266);
+  --token-border: oklch(73.65% 0.124 266);
+}
+
+.connector {
+  background: oklch(96.76% 0.046 170);
+  --token-border: oklch(91.3% 0.134 170);
+}
+
+@media (max-width: 480px) {
+  .legend {
+    padding-inline: 17px;
+  }
+
+  .input,
+  .overlay {
+    padding: 14px 16px;
+  }
+}
+
+.measure {
+  visibility: hidden;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.caret {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  left: var(--caret-x);
+  top: 50%;
+  width: 2px;
+  height: 1.2em;
+  font-size: clamp(18px, 2.5vw, 24px);
+  transform: translate(-1px, -50%);
+  background: var(--text-primary);
+  pointer-events: none;
+  animation: blink 1s step-end infinite;
+}
+
+.field[data-caret] .caret {
+  display: block;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+}
