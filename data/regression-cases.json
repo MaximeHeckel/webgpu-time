@@ -160,5 +160,419 @@
       "CONNECTOR",
       "TIME_ALIAS"
     ]
+  },
+  {
+    "text": "next Tuesday",
+    "tokens": [
+      "next",
+      "Tuesday"
+    ],
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "last Tuesday",
+    "tokens": [
+      "last",
+      "Tuesday"
+    ],
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "next week",
+    "tokens": [
+      "next",
+      "week"
+    ],
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "last week",
+    "tokens": [
+      "last",
+      "week"
+    ],
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "next weekend",
+    "tokens": [
+      "next",
+      "weekend"
+    ],
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "last weekend",
+    "tokens": [
+      "last",
+      "weekend"
+    ],
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "next Thursday",
+    "tokens": [
+      "next",
+      "Thursday"
+    ],
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "last Thursday",
+    "tokens": [
+      "last",
+      "Thursday"
+    ],
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "next Tuesday at 3pm",
+    "tokens": [
+      "next",
+      "Tuesday",
+      "at",
+      "3",
+      "pm"
+    ],
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "HOUR",
+      "MERIDIEM"
+    ]
+  },
+  {
+    "text": "at noon next weekend",
+    "tokens": [
+      "at",
+      "noon",
+      "next",
+      "weekend"
+    ],
+    "labels": [
+      "CONNECTOR",
+      "TIME_ALIAS",
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "in half an hour",
+    "tokens": [
+      "in",
+      "half",
+      "an",
+      "hour"
+    ],
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "QUANTITY",
+      "UNIT"
+    ]
+  },
+  {
+    "text": "in half a minute",
+    "tokens": [
+      "in",
+      "half",
+      "a",
+      "minute"
+    ],
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "QUANTITY",
+      "UNIT"
+    ]
+  },
+  {
+    "text": "in half a day",
+    "tokens": [
+      "in",
+      "half",
+      "a",
+      "day"
+    ],
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "QUANTITY",
+      "UNIT"
+    ]
+  },
+  {
+    "text": "in a quarter of an hour",
+    "tokens": [
+      "in",
+      "a",
+      "quarter",
+      "of",
+      "an",
+      "hour"
+    ],
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "QUANTITY",
+      "QUANTITY",
+      "QUANTITY",
+      "UNIT"
+    ]
+  },
+  {
+    "text": "in three quarters of an hour",
+    "tokens": [
+      "in",
+      "three",
+      "quarters",
+      "of",
+      "an",
+      "hour"
+    ],
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "QUANTITY",
+      "QUANTITY",
+      "QUANTITY",
+      "UNIT"
+    ]
+  },
+  {
+    "text": "in one and a half hours",
+    "tokens": [
+      "in",
+      "one",
+      "and",
+      "a",
+      "half",
+      "hours"
+    ],
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "QUANTITY",
+      "QUANTITY",
+      "QUANTITY",
+      "UNIT"
+    ]
+  },
+  {
+    "text": "in two and a half hours",
+    "tokens": [
+      "in",
+      "two",
+      "and",
+      "a",
+      "half",
+      "hours"
+    ],
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "QUANTITY",
+      "QUANTITY",
+      "QUANTITY",
+      "UNIT"
+    ]
+  },
+  {
+    "text": "half an hour from now",
+    "tokens": [
+      "half",
+      "an",
+      "hour",
+      "from",
+      "now"
+    ],
+    "labels": [
+      "QUANTITY",
+      "QUANTITY",
+      "UNIT",
+      "OFFSET_DIRECTION",
+      "OFFSET_DIRECTION"
+    ]
+  },
+  {
+    "text": "two weeks ago",
+    "tokens": [
+      "two",
+      "weeks",
+      "ago"
+    ],
+    "labels": [
+      "QUANTITY",
+      "UNIT",
+      "OFFSET_DIRECTION"
+    ]
+  },
+  {
+    "text": "two days ago",
+    "tokens": [
+      "two",
+      "days",
+      "ago"
+    ],
+    "labels": [
+      "QUANTITY",
+      "UNIT",
+      "OFFSET_DIRECTION"
+    ]
+  },
+  {
+    "text": "a year ago",
+    "tokens": [
+      "a",
+      "year",
+      "ago"
+    ],
+    "labels": [
+      "QUANTITY",
+      "UNIT",
+      "OFFSET_DIRECTION"
+    ]
+  },
+  {
+    "text": "ten years ago",
+    "tokens": [
+      "ten",
+      "years",
+      "ago"
+    ],
+    "labels": [
+      "QUANTITY",
+      "UNIT",
+      "OFFSET_DIRECTION"
+    ]
+  },
+  {
+    "text": "a decade ago",
+    "tokens": [
+      "a",
+      "decade",
+      "ago"
+    ],
+    "labels": [
+      "QUANTITY",
+      "UNIT",
+      "OFFSET_DIRECTION"
+    ]
+  },
+  {
+    "text": "in 10 years",
+    "tokens": [
+      "in",
+      "10",
+      "years"
+    ],
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "UNIT"
+    ]
+  },
+  {
+    "text": "in a decade",
+    "tokens": [
+      "in",
+      "a",
+      "decade"
+    ],
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "UNIT"
+    ]
+  },
+  {
+    "text": "two decades from now",
+    "tokens": [
+      "two",
+      "decades",
+      "from",
+      "now"
+    ],
+    "labels": [
+      "QUANTITY",
+      "UNIT",
+      "OFFSET_DIRECTION",
+      "OFFSET_DIRECTION"
+    ]
+  },
+  {
+    "text": "last year",
+    "tokens": [
+      "last",
+      "year"
+    ],
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "next year",
+    "tokens": [
+      "next",
+      "year"
+    ],
+    "labels": [
+      "RELATIVE_DAY",
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "half an hour ago",
+    "tokens": [
+      "half",
+      "an",
+      "hour",
+      "ago"
+    ],
+    "labels": [
+      "QUANTITY",
+      "QUANTITY",
+      "UNIT",
+      "OFFSET_DIRECTION"
+    ]
+  },
+  {
+    "text": "in a year",
+    "tokens": [
+      "in",
+      "a",
+      "year"
+    ],
+    "labels": [
+      "OFFSET_DIRECTION",
+      "QUANTITY",
+      "UNIT"
+    ]
   }
 ]

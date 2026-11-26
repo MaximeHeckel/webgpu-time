@@ -69,3 +69,84 @@ uv run --locked python predict.py "At midnight tomorrow" --checkpoint runs/cover
 ```
 
 The prediction script's default still points to v2; always select this checkpoint explicitly. `check_predictions.py` exits with a nonzero status if any expected label differs. It does not train or modify weights.
+
+## Weekday/week references and fractional offsets (v5)
+
+The default count is now **2,500**, balanced across five generation families:
+500 existing relative-day cases, 500 integer offsets, 500 calendar dates,
+500 weekday/week references, and 500 fractional/article offsets. Validation
+contains 250 examples (50 per family). All original specification records and
+previous generated datasets are preserved. This update does not generate data
+or train a model automatically.
+
+New phrases include all seven weekdays with `next`/`last`, `next/last week`,
+`next/last weekend`, `half an hour`, `a quarter of an hour`, `three quarters of
+an hour`, `one/two and a half hours`, and `a/an` unit offsets. Both time orders,
+optional clock times, filler, and capitalization vary where appropriate.
+
+No label IDs change: the entire weekday/week phrase is `RELATIVE_DAY`, while
+every token of a fractional quantity phrase is `QUANTITY`; the final unit is
+`UNIT`. Consequently, the browser resolver must later read multi-token quantity
+phrases instead of requiring one QUANTITY token. The current browser resolver
+and weights are deliberately unchanged in this step.
+
+Semantics:
+- Next/last weekday: strictly after/before the reference day, even on that weekday.
+- Next/last week: Monday of the next/previous Monday-based calendar week.
+- Next/last weekend: strictly next/previous Saturday, representing a single day.
+- Fractions: elapsed duration from the reference instant; `half a day` is 12 hours.
+- Date-only targets remain `kind: date`; the browser supplies its noon default.
+- Named timezones, dotted AM/PM, arbitrary fractions, and date ranges remain unsupported.
+
+From the repository root, generate into a new directory:
+
+```sh
+node generator/generate.ts --count 2500 --seed 42 --out data/generated-v5
+cd training
+uv run --locked python inspect_data.py --train ../data/generated-v5/train.jsonl --validation ../data/generated-v5/validation.jsonl
+uv run --locked python train.py --train ../data/generated-v5/train.jsonl --validation ../data/generated-v5/validation.jsonl --output runs/coverage-v5
+uv run --locked python check_predictions.py --checkpoint runs/coverage-v5/best.pt
+```
+
+The regression file includes old and new phrases and is excluded from generated
+splits, along with the handwritten specifications. Repeated specification text
+with different reference dates documents date arithmetic; those contexts are
+not inputs to the token tagger. Synthetic validation still measures familiar
+patterns, not arbitrary English understanding. Inspect the new regression
+results before exporting weights or extending the browser resolver.
+
+Pure helper/annotation checks, without generating a dataset:
+
+```sh
+node --test generator/expressions.test.ts
+```
+
+## Past offsets and calendar years (v6)
+
+V6 adds `ago` to integer and fractional offsets, `next/last year` references,
+and a sixth balanced family for year/decade offsets. The default is 3,000 training
+and 300 validation records, retaining roughly 500 training examples per family.
+Original records and generated datasets remain intact; 13 source specifications
+were appended (89 total), along with regression inputs.
+
+- `ago` is OFFSET_DIRECTION; `year(s)` and `decade(s)` are UNIT.
+- A decade is ten calendar years. Whole-year offsets preserve month/day/time,
+  clamping February 29 to February 28 in a non-leap target year.
+- `next/last year` is RELATIVE_DAY and resolves to January 1 of that year.
+- Fractional years, date ranges such as `last two days`, and named timezones
+  remain unsupported. No label IDs changed.
+- The browser resolver has been prepared for v6, but the model still needs new
+  training/export to label these new expressions correctly.
+
+From the repository root (run these yourself):
+
+```sh
+node generator/generate.ts --count 3000 --seed 42 --out data/generated-v6
+cd training
+uv run --locked python train.py --train ../data/generated-v6/train.jsonl --validation ../data/generated-v6/validation.jsonl --output runs/coverage-v6
+uv run --locked python check_predictions.py --checkpoint runs/coverage-v6/best.pt
+uv run --locked python export_weights.py --checkpoint runs/coverage-v6/best.pt --out ../browser/src/model/weights.json
+```
+
+No dataset generation or training was run for this update. Regression checks
+should pass before exporting; high confidence alone does not demonstrate correctness.

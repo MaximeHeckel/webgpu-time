@@ -52,3 +52,28 @@ Invalid values retain their semantic labels: `30` in February 30 is still a day,
 These examples document the annotation contract. They are not templates automatically learned by the generator. `generator/generate.ts` renders its own templates and excludes exact specification sentences from generated splits.
 
 Generator v2 samples both relative-date/time orders, both offset directions (`in` and `from now`), both calendar date orders, and optional year punctuation in both splits. Training and validation share phrase families but have distinct sentences. This measures performance on new combinations of familiar patterns, not unseen phrasing. A separate challenge set remains future work.
+
+## V5 additions
+
+The specification now contains 76 records. The original 56 lines are unchanged;
+records 057–076 add weekday/week references, year-boundary examples, fractional
+offsets, and multiword quantities. These additions reuse the 13 existing labels:
+`next Tuesday` and `last week` label every word `RELATIVE_DAY`; `half an` and
+`a quarter of an` label every word `QUANTITY` before the `UNIT` token.
+
+Next/last weekdays are strict future/past occurrences. Next/last week means
+Monday of the adjacent calendar week, and next/last weekend means the strict
+next/previous Saturday. Fractions are elapsed durations. Date-only expected
+values remain dates; noon is an application default rather than a model target.
+
+The browser's newer next-occurrence/default-clock policies differ from the
+original calendar policies above; original records are retained as historical
+specifications. No new browser support is enabled merely by adding these records.
+
+## V6 additions
+
+Records 077–089 add past offsets, years/decades, year references, and leap-day
+clamping examples, bringing the total to 89 without rewriting earlier records.
+`ago` is OFFSET_DIRECTION, `year(s)`/`decade(s)` are UNIT, and `last/next year`
+is RELATIVE_DAY. Calendar offsets preserve the date and time (clamping leap day);
+year references choose January 1. See generator/README.md for v6 commands.

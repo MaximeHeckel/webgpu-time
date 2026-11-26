@@ -17,9 +17,9 @@ The cross-language test also needs Node.js 22.18+ to load the TypeScript directl
 ## Read the code
 
 - `training/encoder.py`: Python tokenizer, spelling hash, and four feature IDs.
-- `shared/encoder.ts`: matching TypeScript implementation, usable in browser code (no Node dependencies).
-- `shared/tokenizer.ts`: shared tokenizer, also re-exported by the generator's existing tokenizer entry point.
-- `shared/encoder-fixtures.json`: versioned reference examples and edge-case sentences.
+- `browser/src/utils/encoder.ts`: matching TypeScript implementation, usable in browser code (no Node dependencies).
+- `browser/src/utils/tokenizer.ts`: shared tokenizer, also re-exported by the generator's existing tokenizer entry point.
+- `training/encoder-fixtures.json`: versioned reference examples and edge-case sentences.
 - `training/inspect_features.py`: prints a sentence's feature IDs.
 - `training/dataset.py`: computes features once in `Example.__post_init__`, then copies cached rows into padded batch tensors.
 

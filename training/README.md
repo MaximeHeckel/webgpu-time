@@ -255,3 +255,21 @@ uv run --locked python predict.py "March 5 at 3pm" --checkpoint runs/first/best.
 The script checks encoder compatibility, rebuilds the saved architecture, loads weights and label names from the checkpoint, encodes your text, and prints each token's predicted label and softmax confidence. Confidence is not measured accuracy. No optimizer, training, saved-file changes, or date resolution occurs. English ASCII input only, following encoder v1.
 
 Try independently written sentences and compare labels with your expected answers; this interactive inspection is not an independent accuracy benchmark.
+
+## Export weights for the browser
+
+From `training/`:
+
+```sh
+uv run --locked python export_weights.py
+```
+
+Defaults read `runs/coverage-v4/best.pt` and write `browser/src/model/weights.json`, both resolved relative to the repository. Running again replaces that generated JSON file. Override either path when needed:
+
+```sh
+uv run --locked python export_weights.py --checkpoint runs/coverage-v4/best.pt --out ../browser/src/model/weights.json
+```
+
+The exporter checks checkpoint compatibility and finite float32 values. It saves model dimensions, encoder version/features, label names in output-column order, source checkpoint hash/epoch, and named tensors. Each tensor has a `shape` and flat `values` in contiguous PyTorch order. No quantization or retraining occurs. JSON text is larger than the roughly 113 KiB of raw float32 values; the browser will convert arrays to `Float32Array`.
+
+Tensor layout: embedding weights are `[rows, embeddingDim]`; convolution weights are `[contextDim, embeddingDim, windowSize]`; classifier weights are `[numLabels, contextDim]`; biases are one-dimensional. The last dimension varies fastest. The browser must reproduce embedding sum divided by sqrt(4), centered zero-padded convolution, ReLU, and the linear classifier. Exporting numbers alone does not implement WebGPU inference.

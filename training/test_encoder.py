@@ -13,7 +13,7 @@ from encoder import ENCODER_VERSION, FEATURE_NAMES, FEATURE_SIZES, encode_text, 
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURES = json.loads((ROOT / 'shared/encoder-fixtures.json').read_text())
+FIXTURES = json.loads((ROOT / 'training/encoder-fixtures.json').read_text())
 
 
 class EncoderTests(unittest.TestCase):
@@ -109,7 +109,7 @@ class EncoderTests(unittest.TestCase):
             }));
         '''
         result = subprocess.run(
-            ['node', '--input-type=module', '-e', script, str(ROOT / 'shared/encoder.ts')],
+            ['node', '--input-type=module', '-e', script, str(ROOT / 'browser/src/utils/encoder.ts')],
             input=json.dumps({'texts': texts, 'rejected': FIXTURES['rejectedTexts']}),
             text=True, capture_output=True, check=True,
         )

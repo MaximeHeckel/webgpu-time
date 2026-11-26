@@ -4,6 +4,9 @@ export const ENCODER_VERSION = 1;
 export const FEATURE_NAMES = ['spelling', 'length', 'kind', 'case'] as const;
 export const FEATURE_SIZES = [1025, 33, 5, 6] as const;
 
+// Debug names indexed by the stable kind feature ID; zero is padding.
+export const KIND_NAMES = ['padding', 'letters', 'digits', 'ordinal', 'symbol'] as const;
+
 export type FeatureIds = [number, number, number, number];
 
 /** FNV-1a over lowercase ASCII, matching Python's uint32 arithmetic. */

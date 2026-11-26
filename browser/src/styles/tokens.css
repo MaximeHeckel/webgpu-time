@@ -1,0 +1,28 @@
+/* Used values copied from blog.maximeheckel.com/lib/themes/{light,dark}.ts
+   and lib/tokens/{radii,typography}.ts; palette aliases resolved inline. */
+:root {
+  color-scheme: light dark;
+  --base-hue: 266;
+  --background: oklch(99.24% 0.008 var(--base-hue));
+  --text-primary: oklch(19.83% 0.01 var(--base-hue));
+  --text-secondary: oklch(40.47% 0.038 var(--base-hue));
+  --text-tertiary: oklch(50.13% 0.047 var(--base-hue));
+  --input-background: oklch(99.5% 0 var(--base-hue));
+  --input-border: oklch(91.83% 0.008 var(--base-hue));
+  --input-focus: oklch(64.6% 0.172 var(--base-hue));
+  --border-radius-3: 16px;
+  --font-fallback: -apple-system, 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --base-hue: 262.04;
+    --background: oklch(14.68% 0.01 var(--base-hue));
+    --text-primary: oklch(93.66% 0.027 var(--base-hue));
+    --text-secondary: oklch(77.16% 0.028 var(--base-hue));
+    --text-tertiary: oklch(66.65% 0.04 var(--base-hue));
+    --input-background: oklch(12.92% 0.005 var(--base-hue));
+    --input-border: oklch(35.33% 0.028 var(--base-hue));
+    --input-focus: oklch(53.19% 0.212 var(--base-hue));
+  }
+}
