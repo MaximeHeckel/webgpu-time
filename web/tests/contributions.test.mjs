@@ -48,7 +48,7 @@ test('classifier adds its bias to every weighted context coordinate', () => {
 test('diagram omits neighbor edges but retains inputs canceled by ReLU', () => {
   const graph = connectionGraph(trace, 0);
   assert.equal(graph.edges.some(edge => edge.x1 === 550), false);
-  const selectedInputs = graph.edges.filter(edge => edge.x1 === 312 && edge.y2 === 152);
+  const selectedInputs = graph.edges.filter(edge => edge.x1 === 312 && edge.y2 === 148);
   assert.deepEqual(selectedInputs.map(edge => edge.value), [-4, -15]);
   assert.equal(contributionPeak(trace), 132);
 });
