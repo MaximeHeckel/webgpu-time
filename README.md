@@ -1,6 +1,6 @@
 ## webgpu-time
 
-A from-scratch reproduction of gpu-time for learning model training and browser-based inference with WebGPU.
+A from-scratch re-implementation of gpu-time for learning model training and browser-based inference with WebGPU.
 
 Original project by Arik Chakma: [Repository](https://github.com/arikchakma/gpu-time) · [Website](https://gpu-time.arikko.dev/)
 
