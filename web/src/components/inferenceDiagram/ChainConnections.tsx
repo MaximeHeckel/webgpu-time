@@ -1,71 +1,46 @@
-import type { CSSProperties } from 'react';
+import { useMemo, type CSSProperties } from 'react';
+import { connectionGraph, contributionPeak } from './connectionGraph';
 import styles from '../../styles/InferenceDiagram.module.css';
 import type { InferenceTrace } from '../../gpu/readInferenceTrace';
-import { contributions, CONNECTION_THRESHOLD } from './contributions';
+import { CONNECTION_THRESHOLD } from './contributions';
 
 /** A full chain for one window position. Edge values are local contributions, not attribution scores. */
-export function ChainConnections({ trace, token, label, slot }: {
-  trace: InferenceTrace; token: number; label: number; slot: number;
+export function ChainConnections({ trace, token }: {
+  trace: InferenceTrace; token: number;
 }) {
-  const { embeddingDim, contextDim, windowSize } = trace.weights.config;
-  const source = token + slot - Math.floor(windowSize / 2);
-  const classifier = contributions(trace, token, { stage: 'output', index: label });
-  const edges: { x1: number; y1: number; x2: number; y2: number; value: number; stage: number; active: boolean }[] = [];
+  const graph = useMemo(() => connectionGraph(trace, token), [trace, token]);
+  const peak = useMemo(() => contributionPeak(trace), [trace]);
+  const edges = graph.edges;
 
-  for (let index = 0; index < embeddingDim; index++) {
-      const lookup = trace.tokens[source] !== undefined
-        ? contributions(trace, source, { stage: 'embedding', index }).terms
-        : Array.from({ length: 4 }, (_, coordinate) => ({ coordinate, contribution: 0, input: 0, source: 'Padding' }));
-
-      for (const term of lookup) {
-        edges.push({ x1: 138, y1: 324 + term.coordinate * 72, x2: 288, y2: 112 + index * 28,
-          value: term.contribution, stage: 0, active: trace.tokens[source] !== undefined });
-      }
-  }
-
-  for (let index = 0; index < contextDim; index++) {
-    const context = contributions(trace, token, { stage: 'context', index });
-    const active = context.actual > 0 && classifier.terms[index].weight !== 0;
-
-    for (const term of context.terms.filter(term => term.slot === slot)) {
-      edges.push({ x1: 312, y1: 112 + term.coordinate * 28, x2: 538, y2: 112 + index * 28,
-        value: term.contribution, stage: 1, active });
-    }
-  }
-
-  for (const term of classifier.terms) {
-    edges.push({ x1: 562, y1: 112 + term.coordinate * 28, x2: 668, y2: 170 + label * 44,
-      value: term.contribution, stage: 2, active: term.contribution !== 0 });
-  }
-
-  const peaks = [0, 1, 2].map(stage => Math.max(0.000001, ...edges.filter(edge => edge.stage === stage).map(edge => Math.abs(edge.value))));
-
-  return <g aria-label="Full upstream chain for selected window source">
+  return <g aria-label="Selected-word contributions and output particles">
     {edges.map((edge, index) => {
-      const strength = Math.abs(edge.value) / peaks[edge.stage];
+      const strength = Math.abs(edge.value) / peak;
 
-      if (!edge.active || strength < CONNECTION_THRESHOLD) return null;
+      if (edge.value === 0) return null;
 
       const dx = edge.x2 - edge.x1;
       const dy = edge.y2 - edge.y1;
       const length = Math.hypot(dx, dy);
-      // Cubic emphasis gives strong paths a dense stream and weak ones only a few specks.
-      const emphasis = Math.pow((strength - CONNECTION_THRESHOLD) / (1 - CONNECTION_THRESHOLD), 3);
-      const count = Math.min(64, Math.max(1, Math.ceil(length / 7 * (0.025 + emphasis))));
+      // Strong contributions carry denser streams; output paths use the original organic spread.
+      const emphasis = Math.pow(Math.max(0, (strength - CONNECTION_THRESHOLD) / (1 - CONNECTION_THRESHOLD)), 2);
+      const count = edge.secondary || strength < CONNECTION_THRESHOLD ? 0
+        : edge.output ? Math.min(160, Math.ceil(length / 10 * (0.25 + Math.pow(strength, 1.5) * 4)))
+        : Math.min(8, Math.ceil(length / 110 * (0.5 + emphasis)));
       const clusters = Math.max(1, Math.ceil(length / 140));
       const duration = length / 75;
-      const color = edge.value > 0 ? 'var(--blue)' : 'var(--negative)';
+      const color = edge.value > 0 ? 'var(--blue)' : 'var(--connection-negative)';
 
       return <g key={index}>
-        <path className={styles.connectionUnderlay}
+        {!edge.output && strength >= 0.1 && <path className={styles.connectionUnderlay}
           d={`M ${edge.x1} ${edge.y1} L ${edge.x2} ${edge.y2}`}
-          stroke={color} strokeWidth={0.4 + strength * 0.4}
-          style={{ '--line-opacity': 0.035 + strength * 0.065 } as CSSProperties} />
+          stroke={color} strokeWidth={0.35 + Math.sqrt(strength) * 1.6}
+          strokeDasharray={edge.secondary ? '2 4' : undefined}
+          style={{ '--line-opacity': (0.025 + Math.pow(strength, 1.5) * 0.6) * (edge.secondary ? 0.6 : 1) } as CSSProperties} />}
         {Array.from({ length: count }, (_, particle) => {
           // Stable variation avoids reshuffling the stream on React renders.
           const noise = Math.sin((index + 1) * 127.1 + particle * 311.7) * 43758.5453;
           const seed = noise - Math.floor(noise);
-          const width = 4 + emphasis * 3;
+          const width = edge.output ? 4 + emphasis * 3 : 2 + emphasis * 2;
           const drift: Record<string, string> = {};
 
           // A narrow spread keeps the connection readable without lining every
@@ -89,7 +64,7 @@ export function ChainConnections({ trace, token, label, slot }: {
             fill={color} style={{
               '--travel-x': `${dx}px`, '--travel-y': `${dy}px`,
               ...drift,
-              '--particle-opacity': 0.18 + Math.sqrt(emphasis) * 0.78,
+              '--particle-opacity': edge.output ? 0.45 + Math.sqrt(strength) * 0.5 : 0.18 + Math.sqrt(emphasis) * 0.78,
               animationDuration: `${duration}s`,
               animationDelay: `${-duration * phase}s`,
             } as CSSProperties} />;

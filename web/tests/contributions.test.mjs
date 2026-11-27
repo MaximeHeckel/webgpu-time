@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { contributions } from '../src/components/inferenceDiagram/contributions.ts';
 
+import { connectionGraph, contributionPeak } from '../src/components/inferenceDiagram/connectionGraph.ts';
+
 const tensor = values => ({ values: new Float32Array(values), shape: [] });
 const trace = {
   tokens: ['a', 'b'], features: [[1, 1, 1, 1], [1, 1, 1, 1]],
@@ -40,4 +42,25 @@ test('classifier adds its bias to every weighted context coordinate', () => {
   const value = contributions(trace, 0, { stage: 'output', index: 0 });
   assert.equal(value.result, 133);
   assert.equal(value.actual, 133);
+});
+
+
+test('diagram omits neighbor edges but retains inputs canceled by ReLU', () => {
+  const graph = connectionGraph(trace, 0);
+  assert.equal(graph.edges.some(edge => edge.x1 === 550), false);
+  const selectedInputs = graph.edges.filter(edge => edge.x1 === 312 && edge.y2 === 152);
+  assert.deepEqual(selectedInputs.map(edge => edge.value), [-4, -15]);
+  assert.equal(contributionPeak(trace), 132);
+});
+
+test('diagram distinguishes runner-up contributions without calling logits probabilities', () => {
+  const twoLabels = { ...trace, scores: new Float32Array([133, 65, 1, 2]), weights: {
+    ...trace.weights, config: { ...trace.weights.config, numLabels: 2 }, tensors: {
+      ...trace.weights.tensors, 'classifier.weight': tensor([2, -3, 1, 0]), 'classifier.bias': tensor([1, -1]),
+    },
+  } };
+  const graph = connectionGraph(twoLabels, 0);
+  assert.equal(graph.winner, 0);
+  assert.equal(graph.runnerUp, 1);
+  assert.deepEqual(graph.edges.filter(edge => edge.secondary).map(edge => edge.value), [66, 0]);
 });

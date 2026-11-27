@@ -12,7 +12,7 @@
   margin: 0 auto;
   color: var(--text-secondary);
 }
-.scene { display: block; width: 800px; max-width: none; overflow: visible; }
+.scene { display: block; width: 880px; max-width: none; overflow: visible; }
 .station { transition: opacity var(--motion-duration) var(--motion-ease); }
 .tokens { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 0 auto 20px; }
 .tokens button { font: inherit; font-size: 12px; border: 1px solid transparent; border-radius: 5px; color: inherit; background: transparent; padding: 5px 9px; cursor: pointer; }
@@ -246,4 +246,19 @@
 @media (prefers-reduced-motion: reduce) {
   .connectionParticle { display: none; animation: none; }
   .connectionUnderlay { opacity: 0.3; }
+}
+
+
+.root { --connection-negative: oklch(58% 0.03 266); }
+.scene .diagramNote { font: 12px var(--font-display); fill: var(--text-secondary); }
+.scene .diagramNote { text-transform: none; }
+.connectionUnderlay { transition: opacity 420ms ease, stroke-width 420ms ease, stroke 420ms ease; }
+@media (prefers-reduced-motion: reduce) { .connectionUnderlay { transition: none; } }
+
+/* Keep animated paths separate from the stable node/text paint layer. */
+.sceneLayers { position: relative; width: 880px; isolation: isolate; }
+.sceneLayers > .scene { position: relative; z-index: 1; }
+.sceneLayers > .flowLayer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.scene .cell, .scene .scoreLabel, .scene .scoreValue, .scene .station {
+  transition: none;
 }
