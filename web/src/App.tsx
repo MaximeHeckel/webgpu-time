@@ -73,7 +73,7 @@ async function readTokenLabels(
 
 export default function App() {
   const [trace, setTrace] = useState<InferenceTrace | null>(null);
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState('20 hours ago');
   const [selectedToken, setSelectedToken] = useState(0);
   const [result, setResult] = useState({ text: '', value: '', isError: false });
   const [recognized, setRecognized] = useState<{ text: string; tokens: TokenLabel[] }>({ text: '', tokens: [] });
@@ -229,7 +229,8 @@ export default function App() {
         </output>
       </div>
       <div className={styles.diagramSection}>
-        <InferenceDiagram selectedToken={selectedToken} trace={trace?.text === input ? trace : null} />
+        <InferenceDiagram selectedToken={selectedToken}
+          trace={!error && !result.isError && result.text === input && result.value && trace?.text === input ? trace : null} />
       </div>
     </main>
   );
