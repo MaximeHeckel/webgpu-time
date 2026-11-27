@@ -209,7 +209,7 @@ export default function App() {
         <header className={styles.intro}>
           <h1>WebGPU Time</h1>
           <p>A from-scratch reproduction of gpu-time for learning model training and browser-based inference with WebGPU.</p>
-          <p className={styles.credit}>Original work by <a href="https://github.com/arikchakma/gpu-time">Arik Chakma gpu-time</a>.</p>
+          <p className={styles.credit}>Original work by <a href="https://github.com/arikchakma/gpu-time">Arik Chakma</a>.</p>
         </header>
         <TokenInput
           value={input}
