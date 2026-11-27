@@ -54,7 +54,7 @@ export function InferenceDiagram({ trace, selectedToken = 0 }: { trace: Inferenc
               <circle cx={x} cy={y} r="8" className={styles.cell}
                 fill={`color-mix(in srgb, ${value < 0 ? 'var(--negative)' : 'var(--blue)'} ${tint}%, var(--paper))`}
                 stroke={lit ? `color-mix(in srgb, ${value < 0 ? 'var(--negative)' : 'var(--blue)'} ${Math.min(90, tint + 22)}%, var(--paper))` : 'var(--edge)'} />
-              <text x={x + 56} y={y} textAnchor="end" dominantBaseline="middle" className={styles.cellValue}>{lit ? value.toFixed(2) : '·'}</text>
+              <text x={x + 56} y={y} textAnchor="end" dominantBaseline="middle" className={styles.cellValue}>{lit ? value.toFixed(2) : '—'}</text>
             </g>;
           })}
         </g>;
