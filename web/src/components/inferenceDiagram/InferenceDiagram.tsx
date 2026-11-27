@@ -35,8 +35,8 @@ export function InferenceDiagram({ trace, selectedToken = 0 }: { trace: Inferenc
       {trace && <ChainConnections trace={trace} token={tokenIndex} label={winner} slot={slot} />}
 
       {FEATURE_NAMES.map((name, index) => <g key={name}>
-        <rect x="100" y={309 + index * 72} width="30" height="30" rx="4" fill="var(--blue-wash)" stroke="var(--blue)" />
-        <text x="115" y={324 + index * 72} dy="0.35em" textAnchor="middle" className={styles.featureId}>{trace ? features[index] : '—'}</text>
+        <rect x="100" y={309 + index * 72} width="30" height="30" rx="4" fill={trace ? 'var(--blue-wash)' : 'color-mix(in srgb, var(--edge) 20%, var(--paper))'} stroke={trace ? 'var(--blue)' : 'var(--edge)'} />
+        <text x="115" y={324 + index * 72} dy="0.35em" textAnchor="middle" className={styles.featureId} style={{ fill: trace ? 'var(--blue)' : 'var(--edge)' }}>{trace ? features[index] : '—'}</text>
         <text x="100" y={359 + index * 72} textAnchor="start" className={styles.scoreLabel}>{name[0].toUpperCase() + name.slice(1)}</text>
       </g>)}
       {[{ title: 'Embedding', x: 300, values: embedding, count: dim },
