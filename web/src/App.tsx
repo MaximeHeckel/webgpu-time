@@ -74,6 +74,7 @@ async function readTokenLabels(
 export default function App() {
   const [trace, setTrace] = useState<InferenceTrace | null>(null);
   const [input, setInput] = useState('');
+  const [selectedToken, setSelectedToken] = useState(0);
   const [result, setResult] = useState({ text: '', value: '', isError: false });
   const [recognized, setRecognized] = useState<{ text: string; tokens: TokenLabel[] }>({ text: '', tokens: [] });
   const { model, status, error } = useGpuModel();
@@ -212,9 +213,12 @@ export default function App() {
         </header>
         <TokenInput
           value={input}
+          selected={selectedToken}
+          onSelect={setSelectedToken}
           predictions={!error && !result.isError && result.text === input && recognized.text === input ? recognized.tokens : []}
           onChange={value => {
             setInput(value);
+            setSelectedToken(0);
             setRecognized({ text: '', tokens: [] });
           }}
         />
@@ -225,7 +229,7 @@ export default function App() {
         </output>
       </div>
       <div className={styles.diagramSection}>
-        <InferenceDiagram trace={trace?.text === input ? trace : null} />
+        <InferenceDiagram selectedToken={selectedToken} trace={trace?.text === input ? trace : null} />
       </div>
     </main>
   );

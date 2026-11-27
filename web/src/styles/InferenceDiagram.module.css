@@ -4,9 +4,9 @@
   --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --paper: var(--diagram-background, var(--background));
   --edge: var(--input-border);
-  --blue: oklch(55.52% 0.223 266);
-  --score-blue: oklch(46% 0.23 266);
-  --blue-wash: oklch(93.66% 0.027 266);
+  --blue: var(--token-border, oklch(55.52% 0.223 266));
+  --score-blue: color-mix(in oklch, var(--blue) 75%, var(--text-primary));
+  --blue-wash: color-mix(in srgb, var(--blue) 20%, var(--paper));
   --negative: oklch(80.94% 0.019 266);
   width: 100%;
   margin: 0 auto;

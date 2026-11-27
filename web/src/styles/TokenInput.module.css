@@ -124,41 +124,40 @@
   margin-right: 0;
 }
 
-/* Pale fills and stronger borders copied from the blog's light-theme palette. */
+/* Rich category accents with lighter fills for readable input text. */
 .date {
-  background: oklch(91.7% 0.052 352);
-  --token-border: oklch(82.97% 0.114 352);
+  background: oklch(93% 0.04 253);
+  --token-border: oklch(67% 0.17 253);
 }
 
 .time {
-  background: oklch(93.66% 0.027 266);
-  --token-border: oklch(82% 0.082 266);
+  background: oklch(91% 0.045 266);
+  --token-border: oklch(55% 0.2 266);
 }
 
-/* The code theme mixes blue and pink for its type color. */
 .meridiem {
-  background: color-mix(in srgb, oklch(93.66% 0.027 266) 60%, oklch(91.7% 0.052 352));
-  --token-border: color-mix(in srgb, oklch(82% 0.082 266) 60%, oklch(82.97% 0.114 352));
+  background: oklch(89% 0.075 310);
+  --token-border: oklch(57% 0.25 310);
 }
 
 .direction {
-  background: oklch(92.67% 0.033 22);
-  --token-border: oklch(81.57% 0.092 22);
+  background: oklch(92% 0.045 25);
+  --token-border: oklch(64% 0.24 25);
 }
 
 .quantity {
-  background: oklch(94.22% 0.039 60);
-  --token-border: oklch(87.51% 0.088 60);
+  background: oklch(92% 0.06 55);
+  --token-border: oklch(68% 0.20 50);
 }
 
 .unit {
-  background: oklch(88.34% 0.052 266);
-  --token-border: oklch(73.65% 0.124 266);
+  background: oklch(86% 0.075 266);
+  --token-border: oklch(49% 0.22 266);
 }
 
 .connector {
-  background: oklch(96.76% 0.046 170);
-  --token-border: oklch(91.3% 0.134 170);
+  background: oklch(92% 0.065 158);
+  --token-border: oklch(64% 0.18 158);
 }
 
 @media (max-width: 480px) {

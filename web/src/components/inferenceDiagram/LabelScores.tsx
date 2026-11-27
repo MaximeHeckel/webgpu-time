@@ -14,11 +14,11 @@ export function LabelScores({ labels, scores, visible }: {
 
       return <g key={label}>
         <text x="680" y={y} dy="0.36em" className={styles.scoreLabel}
-          style={{ fill: 'var(--text-secondary)', fontWeight: wins ? 600 : 400 }}>
+          style={{ fill: wins ? 'var(--blue)' : 'var(--text-secondary)', fontWeight: wins ? 600 : 400 }}>
           {label.toLowerCase().replaceAll('_', ' ').replace(/^./, character => character.toUpperCase())}
         </text>
-        <text x="865" y={y} dominantBaseline="middle" textAnchor="end" className={styles.scoreValue}
-          fill={wins ? 'var(--score-blue)' : 'var(--text-tertiary)'}>
+        <text x="865" y={y} dy="0.36em" textAnchor="end" className={styles.scoreValue}
+          style={{ fill: wins ? 'var(--blue)' : 'var(--text-secondary)', fontWeight: wins ? 600 : 400, letterSpacing: '0.3px' }}>
           {visible ? `${value >= 0 ? '+' : ''}${value.toFixed(2)}` : '—'}
         </text>
       </g>;

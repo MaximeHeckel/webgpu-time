@@ -3,9 +3,11 @@ import { LabelScores } from './LabelScores';
 import type { InferenceTrace } from '../../gpu/readInferenceTrace';
 import { FEATURE_NAMES } from '../../utils/encoder';
 import styles from '../../styles/InferenceDiagram.module.css';
+import tokenStyles from '../../styles/TokenInput.module.css';
+import { tokenHighlights } from '../../utils/tokenHighlights';
 
-export function InferenceDiagram({ trace }: { trace: InferenceTrace | null }) {
-  const tokenIndex = 0;
+export function InferenceDiagram({ trace, selectedToken = 0 }: { trace: InferenceTrace | null; selectedToken?: number }) {
+  const tokenIndex = Math.min(selectedToken, Math.max(0, (trace?.tokens.length ?? 1) - 1));
   const slot = Math.floor((trace?.weights.config.windowSize ?? 5) / 2);
 
   const dim = trace?.weights.config.embeddingDim ?? 24;
@@ -17,7 +19,11 @@ export function InferenceDiagram({ trace }: { trace: InferenceTrace | null }) {
     (tokenIndex + 1) * trace.weights.config.numLabels)) : [];
   const winner = Math.max(0, scores.indexOf(Math.max(...scores)));
 
-  return <section className={styles.root} aria-label="Model inference visualization">
+  const token = trace?.tokens[tokenIndex] ?? '';
+  const label = trace?.weights.labels[winner] ?? 'OTHER';
+  const kind = tokenHighlights(token, [{ token, label }])[0]?.kind;
+
+  return <section className={`${styles.root} ${kind ? tokenStyles[kind] : ''}`} style={{ background: 'transparent' }} aria-label="Model inference visualization">
     <div className={styles.horizontalLayout} tabIndex={0} aria-label="Scroll the model diagram horizontally">
     <svg className={styles.scene} viewBox="100 42 800 738" role="group"
       aria-label={trace ? `Neural network inference for ${trace.tokens[tokenIndex]}. Feature lookups, embedding coordinates, context coordinates, and 13 output scores.` : 'Neural network, waiting for input.'}>

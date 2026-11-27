@@ -2,8 +2,10 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { tokenHighlights, type TokenLabel } from '../../utils/tokenHighlights';
 import styles from '../../styles/TokenInput.module.css';
 
-/** Native input text/caret over an inert layer of token backgrounds. */
-export function TokenInput({ value, predictions, onChange }: {
+/** One native input; recognized token bounds also act as inspection targets. */
+export function TokenInput({ value, predictions, onChange, selected, onSelect }: {
+  selected: number;
+  onSelect: (index: number) => void;
   value: string;
   predictions: TokenLabel[];
   onChange: (value: string) => void;
@@ -12,14 +14,28 @@ export function TokenInput({ value, predictions, onChange }: {
   const field = useRef<HTMLDivElement>(null);
   const measure = useRef<HTMLSpanElement>(null);
   const highlights = useRef<HTMLDivElement>(null);
+  const [editing, setEditing] = useState(true);
   const [pointerFocus, setPointerFocus] = useState(false);
 
   const segments = tokenHighlights(value, predictions);
-  const groups: { kind: (typeof segments)[number]['kind']; tokens: typeof segments; text: string }[] = [];
+  let predictionIndex = -1;
+  const indexedSegments = segments.map(segment => ({
+    ...segment, index: segment.label ? ++predictionIndex : -1,
+  }));
+
+  function edit(atEnd = false) {
+    setEditing(true);
+    input.current?.focus();
+
+    if (atEnd) input.current?.setSelectionRange(value.length, value.length);
+    syncCaret();
+  }
+
+  const groups: { kind: (typeof segments)[number]['kind']; tokens: typeof indexedSegments; text: string }[] = [];
 
   // Touching tokens of the same color (2 + am) share one outer border.
   // Whitespace still separates words such as "next Saturday" into two pills.
-  for (const segment of segments) {
+  for (const segment of indexedSegments) {
     const previous = groups.at(-1);
 
     if (segment.kind && previous?.kind === segment.kind) {
@@ -28,6 +44,15 @@ export function TokenInput({ value, predictions, onChange }: {
     } else {
       groups.push({ kind: segment.kind, tokens: [segment], text: segment.text });
     }
+  }
+
+  function chipAt(clientX: number, clientY: number) {
+    return Array.from(highlights.current?.querySelectorAll<HTMLElement>('[data-token-index]') ?? []).find(element => {
+      const rect = element.getBoundingClientRect();
+
+      return clientX >= rect.left && clientX <= rect.right
+        && clientY >= rect.top && clientY <= rect.bottom;
+    });
   }
 
   function syncCaret() {
@@ -95,7 +120,7 @@ export function TokenInput({ value, predictions, onChange }: {
           </li>
         ))}
       </ul>
-      <div ref={field} className={styles.field} data-pointer-focus={pointerFocus || undefined}>
+      <div ref={field} className={styles.field} data-pointer-focus={pointerFocus || undefined} data-inspecting={!editing || undefined}>
         <div className={styles.overlay} aria-hidden="true">
           <div className={styles.clip}>
             <div ref={highlights} className={styles.highlights}>
@@ -107,7 +132,7 @@ export function TokenInput({ value, predictions, onChange }: {
                   data-tight-right={index + 1 < groups.length && !/^\s/.test(groups[index + 1].text) || undefined}
                 >
                   {group.tokens.map((token, tokenIndex) => (
-                    <span key={tokenIndex} data-token-label={token.label}>{token.text}</span>
+                    <span key={tokenIndex} data-token-index={token.index} data-selected={!editing && selected === token.index || undefined} data-token-label={token.label}>{token.text}</span>
                   ))}
                 </mark>
               ) : <span key={index}>{group.text}</span>)}
@@ -126,10 +151,41 @@ export function TokenInput({ value, predictions, onChange }: {
           value={value}
           onChange={event => onChange(event.target.value)}
           onScroll={syncScroll}
-          onPointerDown={() => setPointerFocus(true)}
-          onFocus={syncCaret}
+          onPointerDown={event => {
+            setPointerFocus(true);
+
+            if (chipAt(event.clientX, event.clientY)) {
+              event.preventDefault();
+              field.current?.removeAttribute('data-caret');
+            }
+          }}
+          onPointerMove={event => {
+            event.currentTarget.style.cursor = chipAt(event.clientX, event.clientY) ? 'pointer' : 'text';
+          }}
+          onClick={event => {
+            if (event.detail > 1) { edit(); return; }
+
+            const chip = chipAt(event.clientX, event.clientY);
+
+            if (chip) {
+              onSelect(Number(chip.dataset.tokenIndex));
+              setEditing(false);
+              input.current?.blur();
+            } else {
+              edit(true);
+            }
+          }}
+          onDoubleClick={() => edit()}
+          onFocus={() => { setEditing(true); syncCaret(); }}
           onSelect={syncCaret}
           onKeyUp={syncCaret}
+          onKeyDown={event => {
+            if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              setEditing(false);
+              input.current?.blur();
+            }
+          }}
           onBlur={() => {
             setPointerFocus(false);
             field.current?.removeAttribute('data-caret');
