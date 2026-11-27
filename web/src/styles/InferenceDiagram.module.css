@@ -208,3 +208,42 @@
   user-select: none;
   -webkit-user-select: none;
 }
+
+
+.connectionParticle {
+  pointer-events: none;
+  animation: connectionFlow 4s linear infinite;
+}
+
+.connectionUnderlay { opacity: var(--line-opacity); pointer-events: none; }
+
+@keyframes connectionFlow {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: var(--particle-opacity); }
+  5% { transform: translate(var(--flow-x-1), var(--flow-y-1)); }
+  10% { transform: translate(var(--flow-x-2), var(--flow-y-2)); }
+  15% { transform: translate(var(--flow-x-3), var(--flow-y-3)); }
+  20% { transform: translate(var(--flow-x-4), var(--flow-y-4)); }
+  25% { transform: translate(var(--flow-x-5), var(--flow-y-5)); }
+  30% { transform: translate(var(--flow-x-6), var(--flow-y-6)); }
+  35% { transform: translate(var(--flow-x-7), var(--flow-y-7)); }
+  40% { transform: translate(var(--flow-x-8), var(--flow-y-8)); }
+  45% { transform: translate(var(--flow-x-9), var(--flow-y-9)); }
+  50% { transform: translate(var(--flow-x-10), var(--flow-y-10)); }
+  55% { transform: translate(var(--flow-x-11), var(--flow-y-11)); }
+  60% { transform: translate(var(--flow-x-12), var(--flow-y-12)); }
+  65% { transform: translate(var(--flow-x-13), var(--flow-y-13)); }
+  70% { transform: translate(var(--flow-x-14), var(--flow-y-14)); }
+  75% { transform: translate(var(--flow-x-15), var(--flow-y-15)); }
+  80% { transform: translate(var(--flow-x-16), var(--flow-y-16)); }
+  85% { transform: translate(var(--flow-x-17), var(--flow-y-17)); }
+  90% { transform: translate(var(--flow-x-18), var(--flow-y-18)); }
+  95% { transform: translate(var(--flow-x-19), var(--flow-y-19)); }
+  88% { opacity: var(--particle-opacity); }
+  100% { transform: translate(var(--travel-x), var(--travel-y)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connectionParticle { display: none; animation: none; }
+  .connectionUnderlay { opacity: 0.3; }
+}

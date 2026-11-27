@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import styles from '../../styles/InferenceDiagram.module.css';
 import type { InferenceTrace } from '../../gpu/readInferenceTrace';
 import { contributions, CONNECTION_THRESHOLD } from './contributions';
@@ -45,10 +46,55 @@ export function ChainConnections({ trace, token, label, slot }: {
 
       if (!edge.active || strength < CONNECTION_THRESHOLD) return null;
 
-      return <path key={index} className={styles.connection}
-        d={`M ${edge.x1} ${edge.y1} L ${edge.x2} ${edge.y2}`}
-        stroke={edge.value > 0 ? 'var(--blue)' : 'var(--negative)'}
-        strokeWidth={0.25 + strength * 1.4} opacity={0.08 + strength * 0.55} />;
+      const dx = edge.x2 - edge.x1;
+      const dy = edge.y2 - edge.y1;
+      const length = Math.hypot(dx, dy);
+      // Cubic emphasis gives strong paths a dense stream and weak ones only a few specks.
+      const emphasis = Math.pow((strength - CONNECTION_THRESHOLD) / (1 - CONNECTION_THRESHOLD), 3);
+      const count = Math.min(64, Math.max(1, Math.ceil(length / 7 * (0.025 + emphasis))));
+      const clusters = Math.max(1, Math.ceil(length / 140));
+      const duration = length / 75;
+      const color = edge.value > 0 ? 'var(--blue)' : 'var(--negative)';
+
+      return <g key={index}>
+        <path className={styles.connectionUnderlay}
+          d={`M ${edge.x1} ${edge.y1} L ${edge.x2} ${edge.y2}`}
+          stroke={color} strokeWidth={0.4 + strength * 0.4}
+          style={{ '--line-opacity': 0.035 + strength * 0.065 } as CSSProperties} />
+        {Array.from({ length: count }, (_, particle) => {
+          // Stable variation avoids reshuffling the stream on React renders.
+          const noise = Math.sin((index + 1) * 127.1 + particle * 311.7) * 43758.5453;
+          const seed = noise - Math.floor(noise);
+          const width = 4 + emphasis * 3;
+          const drift: Record<string, string> = {};
+
+          // A narrow spread keeps the connection readable without lining every
+          // particle up exactly. Offsets taper to zero at both endpoints.
+          for (let step = 1; step < 20; step++) {
+            const progress = step / 20;
+            const envelope = Math.sin(Math.PI * progress);
+            const wave = Math.sin(progress * Math.PI * 2 + seed * Math.PI * 2) * 0.8;
+            const deviation = envelope * ((seed - 0.5) * width * 2 + wave);
+
+            drift[`--flow-x-${step}`] = `${dx * progress - dy / length * deviation}px`;
+            drift[`--flow-y-${step}`] = `${dy * progress + dx / length * deviation}px`;
+          }
+          const cluster = particle % clusters;
+          const phaseNoise = Math.sin((index + 1) * 269.5 + particle * 183.3) * 43758.5453;
+          const phaseSeed = phaseNoise - Math.floor(phaseNoise);
+          const phase = ((cluster + 0.55 * phaseSeed) / clusters + index * 0.618) % 1;
+
+          return <circle key={particle} className={styles.connectionParticle}
+            cx={edge.x1} cy={edge.y1} r={0.5 + emphasis * 0.9 + seed * 0.3}
+            fill={color} style={{
+              '--travel-x': `${dx}px`, '--travel-y': `${dy}px`,
+              ...drift,
+              '--particle-opacity': 0.18 + Math.sqrt(emphasis) * 0.78,
+              animationDuration: `${duration}s`,
+              animationDelay: `${-duration * phase}s`,
+            } as CSSProperties} />;
+        })}
+      </g>;
     })}
   </g>;
 }
