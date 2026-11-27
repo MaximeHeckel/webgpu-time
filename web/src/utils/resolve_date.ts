@@ -26,6 +26,7 @@ export function resolveDate(predictions: TokenPrediction[], reference = new Date
   const day = single('DAY_OF_MONTH');
   const year = single('YEAR');
   const relative = parts('RELATIVE_DAY').join(' ');
+  const bareWeekday = /^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)$/.test(relative);
   // Fractions such as 'a quarter of an' occupy several QUANTITY tokens.
   const quantity = parts('QUANTITY').join(' ') || undefined;
   const unit = single('UNIT');
@@ -120,9 +121,9 @@ export function resolveDate(predictions: TokenPrediction[], reference = new Date
       if (Object.hasOwn(offsets, relative)) {
         days = offsets[relative];
       } else {
-        const match = /^(next|last) (sunday|monday|tuesday|wednesday|thursday|friday|saturday|week|weekend|year)$/.exec(relative);
+        const match = /^(?:(next|last) )?(sunday|monday|tuesday|wednesday|thursday|friday|saturday|week|weekend|year)$/.exec(relative);
 
-        if (!match) throw new Error('This relative date is not supported yet. Please choose one day.');
+        if (!match || (!match[1] && !bareWeekday)) throw new Error('This relative date is not supported yet. Please choose one day.');
 
         const [, direction, target] = match;
         const weekday = reference.getDay();
@@ -137,8 +138,8 @@ export function resolveDate(predictions: TokenPrediction[], reference = new Date
           const weekdays = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
           const targetDay = target === 'weekend' ? 6 : weekdays.indexOf(target);
 
-          // Strict next/previous occurrence: on Tuesday, next Tuesday is in 7 days.
-          days = direction === 'next'
+          // Bare weekdays can mean today; explicit next/last always move a full week on the same weekday.
+          days = bareWeekday ? (targetDay - weekday + 7) % 7 : direction === 'next'
             ? (targetDay - weekday + 7) % 7 || 7
             : -((weekday - targetDay + 7) % 7 || 7);
         }
@@ -177,13 +178,15 @@ export function resolveDate(predictions: TokenPrediction[], reference = new Date
       throw new Error('Please include an hour with that clock time.');
     }
 
-    // Only implicit dates move forward. Explicit years and relative days such
+    // Implicit dates, including bare weekdays, move forward. Explicit years and days such
     // as "today" or "yesterday" keep their stated meaning, even in the past.
-    if (!relative && date.getTime() <= reference.getTime()) {
+    if ((!relative || bareWeekday) && date.getTime() <= reference.getTime()) {
       const hours = date.getHours();
       const minutes = date.getMinutes();
 
-      if (!hasCalendar && hasClock) {
+      if (bareWeekday) {
+        date.setDate(date.getDate() + 7);
+      } else if (!hasCalendar && hasClock) {
         date.setDate(date.getDate() + 1);
       } else if (hasCalendar && year === undefined) {
         const targetMonth = date.getMonth();

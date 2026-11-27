@@ -574,5 +574,187 @@
       "QUANTITY",
       "UNIT"
     ]
+  },
+  {
+    "text": "Sunday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "sunday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "SUNDAY",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "Sunday at 2",
+    "labels": [
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "HOUR"
+    ]
+  },
+  {
+    "text": "Monday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "monday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "MONDAY",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "Monday at 2",
+    "labels": [
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "HOUR"
+    ]
+  },
+  {
+    "text": "Tuesday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "tuesday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "TUESDAY",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "Tuesday at 2",
+    "labels": [
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "HOUR"
+    ]
+  },
+  {
+    "text": "Wednesday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "wednesday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "WEDNESDAY",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "Wednesday at 2",
+    "labels": [
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "HOUR"
+    ]
+  },
+  {
+    "text": "Thursday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "thursday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "THURSDAY",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "Thursday at 2",
+    "labels": [
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "HOUR"
+    ]
+  },
+  {
+    "text": "Friday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "friday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "FRIDAY",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "Friday at 2",
+    "labels": [
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "HOUR"
+    ]
+  },
+  {
+    "text": "Saturday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "saturday",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "SATURDAY",
+    "labels": [
+      "RELATIVE_DAY"
+    ]
+  },
+  {
+    "text": "Saturday at 2",
+    "labels": [
+      "RELATIVE_DAY",
+      "CONNECTOR",
+      "HOUR"
+    ]
   }
 ]

@@ -1,0 +1,9 @@
+{
+  "base": "generated-v6",
+  "appended": {
+    "train": 273,
+    "validation": 21
+  },
+  "policy": "Preserve all v6 records; bare weekdays use the next future occurrence, defaulting to noon.",
+  "validation": "Unseen clock combinations; standalone weekday cases are development regressions, not held-out accuracy."
+}

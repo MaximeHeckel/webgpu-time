@@ -150,3 +150,18 @@ uv run --locked python export_weights.py --checkpoint runs/coverage-v6/best.pt -
 
 No dataset generation or training was run for this update. Regression checks
 should pass before exporting; high confidence alone does not demonstrate correctness.
+
+### V7: bare weekdays
+
+Run `node generator/add-weekdays.ts` to copy v6 records unchanged into a fresh
+`data/generated-v7/` directory and append 273 training and 21 validation examples.
+These cover all weekdays alone, with clock hours, AM/PM, noon and midnight.
+Bare weekdays mean the next future occurrence (noon when no time is supplied).
+Validation adds unseen clock combinations; standalone weekday regression cases
+are development checks and overlap training phrases, not independent accuracy.
+
+Train with the existing command using `generated-v7` and `runs/coverage-v7`, then
+export that run's `best.pt`. The 30-epoch CPU run passed all 321 synthetic validation
+sentences and all 75 development regression cases. Earlier datasets/checkpoints
+remain intact. A browser WebGPU check confirmed `Monday` is `RELATIVE_DAY` and
+resolves to the upcoming Monday at noon.

@@ -100,3 +100,18 @@ test('second offsets support past, future, abbreviations and minute/day rollover
   check([['one', 'QUANTITY'], ['second', 'UNIT'], ['from now', 'OFFSET_DIRECTION']],
     new Date(2026, 10, 27), new Date(2026, 10, 26, 23, 59, 59));
 });
+
+
+test('bare weekdays choose the upcoming occurrence with noon or an explicit clock', () => {
+  check([['Monday', 'RELATIVE_DAY']], new Date(2026, 10, 30, 12));
+  check([['Tuesday', 'RELATIVE_DAY']], new Date(2026, 11, 1, 12));
+  check([['Monday', 'RELATIVE_DAY'], ['at', 'CONNECTOR'], ['2', 'HOUR']], new Date(2026, 10, 30, 2));
+  check([['MONDAY', 'RELATIVE_DAY'], ['2', 'HOUR'], ['pm', 'MERIDIEM']], new Date(2026, 10, 30, 14));
+  check([['Thursday', 'RELATIVE_DAY']], new Date(2026, 11, 3, 12));
+  check([['Thursday', 'RELATIVE_DAY']], new Date(2026, 10, 26, 12), new Date(2026, 10, 26, 9));
+  check([['Thursday', 'RELATIVE_DAY'], ['18', 'HOUR']], new Date(2026, 10, 26, 18));
+  check([['Thursday', 'RELATIVE_DAY'], ['16', 'HOUR'], ['30', 'MINUTE']], new Date(2026, 11, 3, 16, 30));
+  check([['Monday', 'RELATIVE_DAY']], new Date(2027, 0, 4, 12), new Date(2026, 11, 31, 16));
+  check([['Monday', 'RELATIVE_DAY']], new Date(2026, 2, 9, 12), new Date(2026, 2, 7, 16));
+  assert.throws(() => resolveDate(predictions([['week', 'RELATIVE_DAY']]), reference));
+});
