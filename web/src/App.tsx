@@ -1,3 +1,5 @@
+import { InferenceDiagram } from './components/inferenceDiagram/InferenceDiagram';
+import { readInferenceTrace, type InferenceTrace } from './gpu/readInferenceTrace';
 import { TokenInput } from './components/token_input/TokenInput';
 import type { TokenLabel } from './utils/tokenHighlights';
 import { ScrambledText } from './components/scramble_text/ScrambledText';
@@ -70,6 +72,7 @@ async function readTokenLabels(
 }
 
 export default function App() {
+  const [trace, setTrace] = useState<InferenceTrace | null>(null);
   const [input, setInput] = useState('');
   const [result, setResult] = useState({ text: '', value: '', isError: false });
   const [recognized, setRecognized] = useState<{ text: string; tokens: TokenLabel[] }>({ text: '', tokens: [] });
@@ -137,9 +140,20 @@ export default function App() {
           buffer: scores,
         });
 
-        void readTokenLabels(model.current.device, scores, encoded.tokens, model.current.weights.labels)
-          .then(predictions => {
+        const weights = model.current.weights;
+        const snapshot = readInferenceTrace(model.current.device, [output, context, scores])
+          .catch(() => null);
+
+        void Promise.all([
+          readTokenLabels(model.current.device, scores, encoded.tokens, weights.labels),
+          snapshot,
+        ]).then(([predictions, values]) => {
             if (cancelled) return;
+
+            if (values) {
+              setTrace({ text, tokens: encoded.tokens, features: encoded.feature_ids, weights,
+                embeddings: values[0], context: values[1], scores: values[2] });
+            }
 
             console.log('Predicted token labels:', JSON.stringify({ text, predictions }));
             console.table(predictions); // Scores are raw logits, not confidence percentages.
@@ -205,6 +219,7 @@ export default function App() {
             : '')}
         </output>
       </div>
+      <InferenceDiagram trace={trace?.text === input ? trace : null} />
     </main>
   );
 }

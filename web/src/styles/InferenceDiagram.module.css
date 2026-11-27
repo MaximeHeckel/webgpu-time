@@ -1,0 +1,29 @@
+.root {
+  --paper: var(--background);
+  --edge: var(--input-border);
+  --blue: oklch(55.52% 0.223 266);
+  --blue-wash: oklch(93.66% 0.027 266);
+  --yellow: #b28a23;
+  --yellow-wash: #fff1c7;
+  width: min(100%, 960px);
+  margin: -48px auto 48px;
+  color: var(--text-secondary);
+}
+.scene { display: block; width: 100%; }
+.station { transition: opacity 300ms ease; }
+.tokens { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 0 auto 20px; }
+.tokens button { font: inherit; font-size: 13px; border: 1px solid transparent; border-radius: 5px; color: inherit; background: transparent; padding: 5px 9px; cursor: pointer; }
+.tokens button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.tokens button[aria-pressed='true'] { border-color: var(--input-border); background: var(--blue-wash); color: var(--blue); }
+.rows { max-width: 560px; margin: 0 auto; }
+.rows > div { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.rows > div > span { width: 132px; flex: none; font: 10px var(--font-mono); }
+.rows > div:last-child { border-top: 1px solid var(--input-border); padding-top: 12px; margin-top: 12px; }
+.vector { display: flex; align-items: flex-start; gap: 3px; flex: 1; min-width: 0; }
+.vector span { flex: 1; min-width: 0; aspect-ratio: 1; border-radius: 2px; border: 1px solid #0000000c; }
+@media (max-width: 600px) {
+  .root { margin-bottom: 32px; }
+  .rows > div > span { width: 105px; font-size: 9px; }
+  .vector { gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .station { transition: none; } }
