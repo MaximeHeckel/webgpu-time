@@ -205,6 +205,11 @@ export default function App() {
   return (
     <main className={styles.page} data-gpu-status={status}>
       <div className={styles.content}>
+        <header className={styles.intro}>
+          <h1>WebGPU Time</h1>
+          <p>A from-scratch reproduction of gpu-time for learning model training and browser-based inference with WebGPU.</p>
+          <p className={styles.credit}>Original work by <a href="https://github.com/arikchakma/gpu-time">Arik Chakma gpu-time</a>.</p>
+        </header>
         <TokenInput
           value={input}
           predictions={!error && !result.isError && result.text === input && recognized.text === input ? recognized.tokens : []}
@@ -219,7 +224,9 @@ export default function App() {
             : '')}
         </output>
       </div>
-      <InferenceDiagram trace={trace?.text === input ? trace : null} />
+      <div className={styles.diagramSection}>
+        <InferenceDiagram trace={trace?.text === input ? trace : null} />
+      </div>
     </main>
   );
 }

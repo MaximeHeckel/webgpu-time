@@ -13,8 +13,9 @@
 }
 
 .page {
+  --page-gutter: 24px;
   min-height: 100svh;
-  padding: clamp(96px, 32svh, 360px) 24px 64px;
+  padding: clamp(64px, 18svh, 180px) var(--page-gutter) 64px;
 }
 
 .content {
@@ -31,17 +32,66 @@
   color: var(--text-secondary);
   font-feature-settings: normal;
   padding: 20px;
-  font-size: 16px;
+  font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 @media (max-width: 480px) {
   .page {
-    padding-inline: 16px;
+    --page-gutter: 16px;
+    padding-inline: var(--page-gutter);
   }
 
   .result {
     padding: 14px 16px;
   }
+}
+
+.intro {
+  margin-bottom: 48px;
+  padding-left: 19px;
+  text-align: left;
+}
+
+.intro h1 {
+  margin: 0 0 12px;
+  font-size: clamp(18px, 2.2vw, 20px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.intro .credit {
+  margin-top: 12px;
+}
+
+.credit a {
+  color: inherit;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+}
+
+.credit a:hover { color: var(--text-primary); }
+.credit a:focus-visible { outline: 2px solid var(--input-focus); outline-offset: 4px; }
+
+@media (max-width: 480px) {
+  .intro { padding-left: 17px; }
+}
+
+.diagramSection {
+  --diagram-inset: 19px;
+  width: calc(100% + 2 * var(--page-gutter));
+  margin: -48px calc(-1 * var(--page-gutter)) 0;
+}
+
+@media (max-width: 480px) {
+  .diagramSection { --diagram-inset: 17px; }
 }

@@ -10,8 +10,8 @@
   user-select: none;
   color: var(--text-secondary);
   font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 400;
   line-height: 1.4;
   letter-spacing: 0.01875em;
   text-transform: capitalize;
